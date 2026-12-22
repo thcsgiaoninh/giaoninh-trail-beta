@@ -204,6 +204,7 @@ p{margin:0 0 12px}
 .quiz h4 small,.access-box h4 small{font:500 14px/1.5 "Be Vietnam Pro",sans-serif;color:#DCE9E8}
 .quiz.ok,.access-box.ok{border-color:var(--forest)}.quiz.ok h4,.access-box.ok h4{background:var(--forest)}
 .quiz>:not(h4),.access-box>:not(h4){margin-inline:18px}
+.quiz.locked{border-color:#8B9794;background:#F1EEE4}.quiz.locked h4{background:#5A6A6C}.quiz.locked p{margin-block:6px 0;color:var(--muted)}.quiz.locked i{margin-right:9px}
 .quiz .question{font-weight:700;margin-bottom:12px}
 .option{display:flex;gap:11px;align-items:flex-start;padding:12px 13px;min-height:48px;border:2px solid var(--line);border-radius:10px;margin-block:9px;cursor:pointer;font-size:15.5px;line-height:1.5}
 .option:hover{border-color:var(--sea)}.option:has(input:checked){border-color:var(--ocean);background:#EAF3F3}
@@ -444,14 +445,14 @@ input:focus,textarea:focus,select:focus{border-color:var(--ocean);outline:3px so
 </section>
 <section class="view" id="stations">
  <div class="container">
-  <div class="section-head"><div><div class="kicker">Năm điểm dừng – năm câu chuyện</div><h2>5 Trạm trải nghiệm</h2><p>Chọn một trạm, đọc manh mối và hoàn thành hai thử thách để nhận huy hiệu.</p></div></div>
+  <div class="section-head"><div><div class="kicker">Năm điểm dừng – năm câu chuyện</div><h2>5 Trạm trải nghiệm</h2><p>Chọn một trạm, xem video, mở khóa bằng mã QR tại trạm và hoàn thành hai thử thách để nhận huy hiệu.</p></div></div>
   <div class="quest" data-quest></div>
   <div class="grid grid-3" id="stationCards"></div>
  </div>
 </section>
 <section class="view" id="passport">
  <div class="container">
-  <div class="section-head"><div><div class="kicker">Dấu chân khám phá</div><h2>Hộ chiếu số Giao Ninh</h2><p>Mỗi trạm cần hai thử thách và một lần xác nhận bằng mã trên biển QR tại nơi. Đủ cả ba, bạn nhận dấu và huy hiệu.</p></div><span class="pill"><i class="fa-solid fa-floppy-disk"></i> Tự động lưu trên thiết bị</span></div>
+  <div class="section-head"><div><div class="kicker">Dấu chân khám phá</div><h2>Hộ chiếu số Giao Ninh</h2><p>Nhập mật mã hoặc quét biển QR tại mỗi trạm để mở khóa, sau đó hoàn thành hai thử thách để nhận dấu và huy hiệu.</p></div><span class="pill"><i class="fa-solid fa-floppy-disk"></i> Tự động lưu trên thiết bị</span></div>
   <div class="quest" data-quest></div>
   <div class="passport">
    <div class="pp-page">
@@ -460,7 +461,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ocean);outline:3px so
     <div class="pp-name"><input id="ppName" maxlength="32" placeholder="Ví dụ: Bạn nhỏ yêu biển"><button type="button" class="btn btn-dark btn-small" id="ppSave">Lưu</button></div>
     <dl class="pp-data"><div><dt>Mã hộ chiếu</dt><dd id="ppCode"></dd></div><div><dt>Ngày bắt đầu</dt><dd id="ppStart"></dd></div></dl>
     <div class="bar"><div data-bar></div></div>
-    <div class="nums"><div><b data-stamps id="stampCount">0/5</b><span>trạm hoàn thành</span></div><div><b data-tasks>0/10</b><span>thử thách trực tuyến</span></div><div><b data-visits>0/5</b><span>xác nhận tại điểm</span></div><div><b><span data-pct style="all:unset">0%</span></b><span><span data-points style="all:unset">0</span> điểm khám phá</span></div></div>
+    <div class="nums"><div><b data-stamps id="stampCount">0/5</b><span>trạm hoàn thành</span></div><div><b data-tasks>0/10</b><span>thử thách trực tuyến</span></div><div><b data-visits>0/5</b><span>trạm đã mở khóa</span></div><div><b><span data-pct style="all:unset">0%</span></b><span><span data-points style="all:unset">0</span> điểm khám phá</span></div></div>
    </div>
    <div class="pp-page"><div class="stamps" id="stampGrid"></div></div>
   </div>
@@ -784,7 +785,7 @@ const STAMP_ICONS=[
    QR_FIRST=false: làm thử thách trực tuyến trước cũng được, nhưng chỉ nhận dấu khi có mã QR tại trạm.
    QR_FIRST=true : phải có mã QR tại trạm mới mở thử thách (cách cũ).
    ============================================================ */
-const QR_FIRST=false;
+const QR_FIRST=true;
 const THEMES=["Biển cả","Làng nghề","Di sản","Kiến trúc","Ký ức làng quê"];
 const TOPICS=["Khám phá vẻ đẹp biển quê hương","Bí mật giọt mắm quê hương","Dấu ấn thời gian – Hồn quê di sản","Dấu ấn kiến trúc – Niềm tin và văn hóa","Chạm vào ký ức – Trở về nguồn cội"];
 const PIN_NAMES=["Bãi biển và cảng cá","Xưởng nước mắm","Đình Vuông – Chùa Bảo Hoa","Nhà thờ Thức Hóa","Bảo tàng Đồng Quê"];
@@ -814,7 +815,7 @@ function totals(){
 /* Bước kế tiếp của một trạm */
 function nextStep(id){
  if(stamped(id))return null;
- if(QR_FIRST&&!visited(id))return {t:"Xác nhận bằng mã QR tại trạm",go:"access-"+id};
+ if(QR_FIRST&&!visited(id))return {t:"Xem video, rồi quét QR để mở khóa thử thách",go:"video-"+id};
  if(!ans(id,0)&&!ans(id,1))return {t:"Xem video, rồi làm thử thách Trạm "+id,go:"video-"+id};
  for(const q of [0,1])if(!ans(id,q))return {t:"Làm thử thách "+(q+1)+" của Trạm "+id,go:"quiz-"+id+"-"+q};
  return {t:"Đến Trạm "+id+", quét QR để nhận dấu",go:"access-"+id};
@@ -888,11 +889,11 @@ function stationHTML(s){
  const id=s.id,done=stamped(id),v=visited(id),a=[ans(id,0),ans(id,1)],locked=QR_FIRST&&!v;
  const flow=QR_FIRST?[["Mã QR",v],["Thử thách 1",a[0]],["Thử thách 2",a[1]],["Huy hiệu",done]]:[["Thử thách 1",a[0]],["Thử thách 2",a[1]],["Mã QR tại trạm",v],["Huy hiệu",done]];
  const on=flow.findIndex(f=>!f[1]);
- const access=`<div class="access-box ${v?"ok":""}" id="access-${id}"><h4>Xác nhận đã đến nơi<small>${v?"✓ Đã xác nhận":"Tại địa điểm"}</small></h4>
-   ${v?`<p style="margin-bottom:0">Bạn đã xác nhận có mặt tại Trạm ${id}.${done?"":" Hoàn thành hai thử thách để nhận dấu."}</p>`:`<label for="code-${id}">Nhập mật mã in trên biển QR của Trạm ${id}, hoặc bấm Quét QR.</label>
-   <div class="input-row"><input id="code-${id}" type="text" autocomplete="off" placeholder="Mật mã tại trạm" aria-label="Mật mã trạm ${id}"><button type="button" class="btn btn-dark" onclick="unlockStation(${id})">Xác nhận</button><button type="button" class="btn btn-scan" onclick="openQrScanner(${id})" aria-label="Quét mã QR bằng camera cho Trạm ${id}"><i class="fa-solid fa-qrcode"></i>Quét QR</button></div>`}
+ const access=`<div class="access-box ${v?"ok":""}" id="access-${id}"><h4>${QR_FIRST?"Mở khóa thử thách":"Xác nhận đã đến nơi"}<small>${v?(QR_FIRST?"✓ Đã mở khóa":"✓ Đã xác nhận"):"Tại địa điểm"}</small></h4>
+   ${v?`<p style="margin-bottom:0">${QR_FIRST?"Bạn đã mở khóa":"Bạn đã xác nhận có mặt tại"} Trạm ${id}.${done?"":" Hoàn thành hai thử thách để nhận dấu."}</p>`:`<label for="code-${id}">Nhập mật mã in trên biển QR của Trạm ${id}, hoặc bấm Quét QR.</label>
+   <div class="input-row"><input id="code-${id}" type="text" autocomplete="off" placeholder="Mật mã tại trạm" aria-label="Mật mã trạm ${id}"><button type="button" class="btn btn-dark" onclick="unlockStation(${id})">${QR_FIRST?"Mở khóa trạm":"Xác nhận"}</button><button type="button" class="btn btn-scan" onclick="openQrScanner(${id})" aria-label="Quét mã QR bằng camera cho Trạm ${id}"><i class="fa-solid fa-qrcode"></i>Quét QR</button></div>`}
    <div class="feedback" id="code-feedback-${id}" aria-live="polite"></div></div>`;
- const quizzes=locked?'<div class="notice" style="margin-bottom:18px">Xác nhận bằng mã QR tại trạm để mở hai thử thách.</div>':s.questions.map((q,qi)=>quizMarkup(s,qi,q)).join("");
+ const quizzes=locked?[1,2].map(n=>`<div class="quiz locked"><h4>Thử thách ${n}<small>Câu ${(id-1)*2+n}/10</small></h4><p><i class="fa-solid fa-lock"></i>Đang khóa. Nhập mật mã hoặc quét QR tại trạm để mở.</p></div>`).join(""):s.questions.map((q,qi)=>quizMarkup(s,qi,q)).join("");
  return `<article class="station-detail" id="station-${id}">
   <div class="crumbs"><a class="btn-line" href="#map">← Bản đồ hành trình</a><nav aria-label="Chuyển trạm">${STATIONS.map(x=>`<a href="#station-${x.id}" class="${x.id===id?"on":stamped(x.id)?"ok":""}" aria-label="Trạm ${x.id}" ${x.id===id?'aria-current="page"':""}>${stamped(x.id)&&x.id!==id?"✓":x.id}</a>`).join("")}</nav></div>
   <picture class="station-cover"><source media="(max-width:700px)" srcset="covers/tram-${id}-mobile.jpg"><img src="covers/tram-${id}-desktop.jpg" alt="Ảnh bìa Trạm ${id}: ${esc(s.name)}" width="1920" height="700" loading="lazy" onerror="this.closest('picture').remove()"></picture>
@@ -985,7 +986,7 @@ function unlockStation(id){
  if(!state.unlocked.includes(id))state.unlocked.push(id);
  const won=award(id);saveState();
  if(won){celebrate(id);return}
- toast("Đã xác nhận bạn có mặt tại Trạm "+id);
+ toast(QR_FIRST?"Đã mở khóa Trạm "+id:"Đã xác nhận bạn có mặt tại Trạm "+id);
  const s=nextStep(id),el=document.getElementById(s&&!document.body.classList.contains("mode-explore")?s.go:"station-"+id);
  if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -1221,7 +1222,7 @@ async function onQrSuccess(text){
   const input=document.getElementById("code-"+id);
   if(input){input.value=code;input.removeAttribute("aria-invalid");}
   const fb=document.getElementById("code-feedback-"+id);
-  if(fb){fb.className="feedback";fb.textContent="Đã điền mật mã từ mã QR. Bấm “Xác nhận” để kiểm tra.";}
+  if(fb){fb.className="feedback";fb.textContent="Đã điền mật mã từ mã QR. Bấm “Mở khóa trạm” để kiểm tra.";}
   closeQrScanner();
   if(input){input.focus({preventScroll:true});input.scrollIntoView({behavior:"smooth",block:"center"})}
  };
