@@ -131,8 +131,8 @@ p{margin:0 0 12px}
 .stats b{font:800 34px/1 var(--display);margin-right:8px;color:var(--gold)}
 
 /* Lời mở đầu */
-.intro{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center}
-.intro h2{margin-bottom:14px}.intro h2 span{color:var(--forest2)}.intro .kicker{color:var(--forest)}.intro .station-video{margin:0}.intro .btn{margin-top:8px}.intro p{max-width:58ch}
+.intro{display:grid;grid-template-columns:1fr 1.15fr;grid-template-areas:"h v" "b v";grid-template-rows:auto 1fr;gap:0 36px}.i-head{grid-area:h;align-self:end}.i-body{grid-area:b}.intro .station-video{grid-area:v}
+.intro h2{margin-bottom:14px}.intro h2 span{display:block;color:var(--forest2)}.intro .kicker{color:var(--forest)}.intro .station-video{margin:0}.intro .btn{margin-top:8px}.intro p{max-width:58ch}
 
 /* Video */
 .yt-frame{position:relative;width:100%;aspect-ratio:16/9;background:#062330}
@@ -299,13 +299,15 @@ input:focus,textarea:focus,select:focus{border-color:var(--ocean);outline:3px so
  .scrim.open{display:block;position:fixed;inset:0;z-index:55;background:#06233099}
 }
 @media(max-width:1000px){
- .trail{aspect-ratio:auto;height:930px;max-width:560px;margin-inline:auto}
+ .trail{aspect-ratio:auto;height:760px;max-width:560px;margin-inline:auto}
  .trail .d{display:none}.trail .m{display:block}
  .stop{width:100%;left:0!important;top:var(--my)!important;transform:translateY(-50%);flex-direction:row;padding:0 18px;gap:0;text-align:left}
  .stop:nth-of-type(even){flex-direction:row-reverse}
  .stop .plate{margin:0 0 0 -8px;max-width:calc(100% - 118px)}.stop:nth-of-type(even) .plate{margin:0 -8px 0 0}
  .stop .disc{flex:none}
- .duo,.intro,.story,.cert{grid-template-columns:1fr}
+ .duo,.story,.cert{grid-template-columns:1fr}.duo>:last-child{order:-1}
+ .intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "v" "b";gap:16px}
+ #map .grid-2>:last-child{order:-1}
  .badges{grid-template-columns:repeat(3,1fr)}
  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
  .clip-steps{display:grid;grid-template-columns:1fr 1fr}
@@ -335,6 +337,31 @@ input:focus,textarea:focus,select:focus{border-color:var(--ocean);outline:3px so
  .badges{grid-template-columns:1fr 1fr}.medal{width:104px;height:104px}
  .partner-hero{aspect-ratio:4/3}.quiz>:not(h4),.access-box>:not(h4){margin-inline:14px}
  .postcard-preview{width:min(340px,100%);margin:auto}
+}
+/* ===== ĐIỆN THOẠI: thứ tự và kích thước riêng, không chỉ dồn cột phải xuống dưới ===== */
+@media(max-width:760px){
+ :root{--safe:min(env(safe-area-inset-bottom,0px),12px)}
+ .tabbar{padding-bottom:var(--safe)}.tabbar a{min-height:56px}
+ .site-footer{padding-bottom:calc(82px + var(--safe))}
+ .brand span:last-child{max-width:92px}
+ .hero-photo{height:clamp(150px,27vh,210px)}
+ .hero .container{padding-block:2px 50px}
+ .hero h1{font-size:clamp(36px,11vw,44px)}.hero-sub{margin:7px 0 9px;font-size:16px}
+ .hero-call{font-size:25px;margin-bottom:7px}.hero-num{font-size:15px;line-height:1.45;margin-bottom:16px}
+ .hero-btns{display:grid;grid-template-columns:auto 1fr;gap:9px}.hero-btns .btn{width:auto;min-height:52px;padding:10px 12px;font-size:14px;gap:7px}
+ .band{padding-block:34px}.lead{margin:6px 0 16px}h2{font-size:27px}
+ .intro .btn{width:100%}
+ .section-head{padding:20px 0;margin-bottom:16px}.section-head h2{font-size:28px}.section-head p{font-size:15px;margin-top:6px}
+ .quest{grid-template-columns:1fr 1fr;margin-bottom:18px}
+ .quest .now{grid-column:1/-1;order:-1;border:0}.quest>div{padding:9px 12px;border-top:0!important}.quest>div i{display:none}.quest>div b{font-size:14.5px}.quest>div:last-child{border-left:1px dashed var(--edge)}
+ .stop .disc{width:92px;height:92px}.stop .plate{max-width:calc(100% - 96px)}.stop .num{width:34px;height:34px;font-size:17px;left:-6px;top:-5px}
+ .mode{padding:12px;grid-template-columns:36px 1fr 22px;gap:11px}.stats{gap:10px 24px;margin-top:16px}
+ #station{padding-top:10px}.crumbs{flex-wrap:nowrap;margin-bottom:8px}.crumbs>a{font-size:0}.crumbs>a:before{content:"← Bản đồ";font-size:15px}.crumbs nav{gap:4px}.crumbs nav a{width:40px;height:40px;font-size:16px}
+ .station-cover img{aspect-ratio:1080/600;object-fit:cover;object-position:bottom}
+ .station-title{margin:14px 0}.station-title h2{font-size:27px}.station-title p{font-size:15px;margin-top:5px}
+ .steps{margin-bottom:22px}.work{gap:26px}.part{font-size:23px!important;margin-bottom:10px!important}
+ .finish{grid-template-columns:84px 1fr;text-align:left;gap:14px;padding:18px}.finish .medal{width:80px;height:80px;align-self:start}.finish .medal svg{width:38px;height:38px}.finish .medal .lock{width:26px;height:26px}.finish h3{font-size:21px}.finish .map-actions{justify-content:flex-start}
+ .shut{min-height:76px;padding:14px;justify-content:flex-start}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
@@ -376,7 +403,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--ocean);outline:3px so
   <svg class="hero-edge" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#F6EBD1" d="M0 46V24c80-20 150 14 240 2s150-22 250-6 160 20 260 4 150-16 230-2 150 12 220-6v30z"/></svg>
  </div>
  <div class="band band-paper" id="intro" style="padding-top:30px"><div class="container intro">
-  <div><div class="kicker">Hành trình du lịch học đường</div><h2>Giao Ninh – <span>Nơi biển gọi bình yên</span></h2>
+  <div class="i-head"><div class="kicker">Hành trình du lịch học đường</div><h2>Giao Ninh – <span>Nơi biển gọi bình yên</span></h2></div>
+  <div class="i-body">
    <p><b>Chạm vào ký ức biển và làng quê.</b> Cùng khám phá vẻ đẹp quê hương qua 5 trạm trải nghiệm: từ nhịp sống biển cả, nghề làm nước mắm đến những di tích văn hóa và không gian làng quê đồng bằng Bắc Bộ.</p>
    <p>Điểm đến xanh, an toàn, chất lượng và thân thiện.</p>
    <a class="btn btn-primary" data-start href="#station-1"><i class="fa-solid fa-compass"></i><span>Bắt đầu hành trình</span></a></div>
@@ -502,7 +530,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ocean);outline:3px so
      <li><b>🍶 Sản phẩm:</b> Chai 500 ml · Hộp quà 2 chai · Thùng 6 chai</li>
      <li><b>🎁 Ưu đãi:</b> Xuất trình Hộ chiếu số đủ 5/5 dấu tại cơ sở</li>
     </ul>
-    <div class="map-actions"><a class="btn btn-dark btn-small" href="tel:0989001352">📞 Gọi cơ sở</a><a class="btn btn-outline btn-small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=57%20H%C3%B2a%20B%C3%ACnh%2C%20Giao%20Ninh%2C%20Ninh%20B%C3%ACnh">🧭 Chỉ đường</a></div>
+    <div class="map-actions"><a class="btn btn-dark btn-small" href="tel:0989001352">📞 Gọi cơ sở</a><a class="btn btn-outline btn-small" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=20.184324,106.362018">🧭 Chỉ đường</a></div>
    </div>
    <div class="partner-strip"><button type="button" class="partner-thumb" data-full="ocop/san-chum-ung-flycam.jpg" data-cap="Sân chum ủ chượp nhìn từ trên cao" aria-label="Phóng to: Sân chum ủ chượp nhìn từ trên cao"><img src="ocop/san-chum-ung-flycam-nho.jpg" alt="Sân chum ủ chượp nhìn từ trên cao" loading="lazy"></button><button type="button" class="partner-thumb" data-full="ocop/chum-ung-ngoai-troi-1.jpg" data-cap="Những chum ủ chượp phơi nắng ngoài trời" aria-label="Phóng to: Những chum ủ chượp phơi nắng ngoài trời"><img src="ocop/chum-ung-ngoai-troi-1-nho.jpg" alt="Những chum ủ chượp phơi nắng ngoài trời" loading="lazy"></button><button type="button" class="partner-thumb" data-full="ocop/chum-ung-ngoai-troi-2.jpg" data-cap="Hàng chum ủ dưới lưới che nắng" aria-label="Phóng to: Hàng chum ủ dưới lưới che nắng"><img src="ocop/chum-ung-ngoai-troi-2-nho.jpg" alt="Hàng chum ủ dưới lưới che nắng" loading="lazy"></button><button type="button" class="partner-thumb" data-full="ocop/chum-sanh-trong-xuong.jpg" data-cap="Chum sành và chai thủy tinh trong xưởng" aria-label="Phóng to: Chum sành và chai thủy tinh trong xưởng"><img src="ocop/chum-sanh-trong-xuong-nho.jpg" alt="Chum sành và chai thủy tinh trong xưởng" loading="lazy"></button><button type="button" class="partner-thumb" data-full="ocop/thanh-pham-dong-thung.jpg" data-cap="Thành phẩm đóng thùng 6 chai × 500 ml" aria-label="Phóng to: Thành phẩm đóng thùng 6 chai × 500 ml"><img src="ocop/thanh-pham-dong-thung-nho.jpg" alt="Thành phẩm đóng thùng 6 chai × 500 ml" loading="lazy"></button><button type="button" class="partner-thumb" data-full="ocop/thanh-pham-hop-qua.jpg" data-cap="Hộp quà 2 chai và thùng thành phẩm" aria-label="Phóng to: Hộp quà 2 chai và thùng thành phẩm"><img src="ocop/thanh-pham-hop-qua-nho.jpg" alt="Hộp quà 2 chai và thùng thành phẩm" loading="lazy"></button><button type="button" class="partner-thumb" data-full="ocop/chum-sanh-ngoai-troi.jpg" data-cap="Chum sành ủ nước mắm ngoài trời" aria-label="Phóng to: Chum sành ủ nước mắm ngoài trời"><img src="ocop/chum-sanh-ngoai-troi-nho.jpg" alt="Chum sành ủ nước mắm ngoài trời" loading="lazy"></button><button type="button" class="partner-thumb" data-full="ocop/phoi-nang-nuoc-mam.jpg" data-cap="Chậu sành phơi nắng nước mắm" aria-label="Phóng to: Chậu sành phơi nắng nước mắm"><img src="ocop/phoi-nang-nuoc-mam-nho.jpg" alt="Chậu sành phơi nắng nước mắm" loading="lazy"></button></div>
   </div>
@@ -649,7 +677,7 @@ const STATIONS = [
  {
   id:2,name:"Xưởng nước mắm truyền thống",short:"Chuyện nghề từ những giọt mắm",place:"57 Hòa Bình, Lâm Quang",
   image:2,video:2,
-  directionsUrl:"https://www.google.com/maps/search/?api=1&query=57+Hòa+Bình+Lâm+Quang+Giao+Ninh+Ninh+Bình",
+  directionsUrl:"https://www.google.com/maps/dir/?api=1&destination=20.184324,106.362018",
   messageTitle:"Chuyện nghề từ những giọt mắm",
   message:"Làm mắm quê biển vất vả lắm nhưng là nghề cha ông để lại, nhà mình luôn cố giữ cho chuẩn vị truyền thống. Khi chọn mua nước mắm hay đặc sản biển, du khách hãy để ý độ trong, mùi thơm dịu đặc trưng và nguồn gốc rõ ràng; mong mọi người yêu quý sản phẩm quê hương và ủng hộ các cơ sở làm nghề uy tín ở Giao Ninh.",
   questions:[
@@ -851,7 +879,7 @@ function trailHTML(){
  ${legs(["M150 392C190 230 270 178 395 178","M395 178C540 178 480 408 620 408","M620 408C770 408 700 176 835 176","M835 176C980 176 940 330 1050 392"])}</svg>`;
  const m=`<svg class="m" viewBox="0 0 360 930" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h360v930H0z" fill="#F3E3BD"/><path d="M0 0h360v70c-90 40-220-20-360 30z" fill="#4FA9B5"/><path d="M0 0h360v34c-110 34-230-14-360 22z" fill="#1B7C8C"/><path d="M360 300v220c-60-20-110-70-90-130s50-80 90-90zM0 560v220c70-10 120-60 100-120S50 570 0 560z" fill="#DDDDA4"/>
  ${legs(["M74 160C74 260 286 230 286 330","M286 330C286 430 74 400 74 500","M74 500C74 600 286 570 286 670","M286 670C286 770 74 740 74 840"])}</svg><svg class="m" viewBox="0 0 360 930" preserveAspectRatio="xMaxYMin meet" aria-hidden="true">${boat(290,46,.8)}${lines(150,40)}${palm(30,300,.8)}${rose(300,860,.8)}</svg>`;
- return d+m+STATIONS.map((s,i)=>`<a class="stop ${stamped(s.id)?"done":s.id===n?"next":""}" href="#station-${s.id}" style="left:${POS[i][0]/12}%;top:${POS[i][1]/6.6}%;--my:${160+i*170}px" aria-label="Trạm ${s.id}: ${esc(s.name)}, ${ST_TEXT[status(s.id)]}"><span class="disc" style="background-image:url(${CONFIG.images[s.image].src})"><span class="num">${stamped(s.id)?"✓":s.id}</span></span><span class="plate"><b>${PIN_NAMES[i]}</b><span>${tasksOf(s.id)}/2 thử thách${stHTML(s.id)}</span></span></a>`).join("");
+ return d+m+STATIONS.map((s,i)=>`<a class="stop ${stamped(s.id)?"done":s.id===n?"next":""}" href="#station-${s.id}" style="left:${POS[i][0]/12}%;top:${POS[i][1]/6.6}%;--my:${((160+i*170)/9.3).toFixed(2)}%" aria-label="Trạm ${s.id}: ${esc(s.name)}, ${ST_TEXT[status(s.id)]}"><span class="disc" style="background-image:url(${CONFIG.images[s.image].src})"><span class="num">${stamped(s.id)?"✓":s.id}</span></span><span class="plate"><b>${PIN_NAMES[i]}</b><span>${tasksOf(s.id)}/2 thử thách${stHTML(s.id)}</span></span></a>`).join("");
 }
 function medal(i,on){return `<div class="medal ${on?"":"off"}">${i<5?icon(i):'<i class="fa-solid fa-compass"></i>'}${on?"":'<i class="fa-solid fa-lock lock"></i>'}</div>`}
 /* ---- Cập nhật mọi nơi hiển thị tiến trình ---- */
@@ -1081,7 +1109,7 @@ function setupSurvey(){
  });
 }
 // Từ khóa/tọa độ hiển thị từng trạm trên bản đồ nhúng (có thể thay bằng tọa độ chính xác "vĩ độ,kinh độ").
-const MAP_QUERIES=["Bãi biển Giao Ninh, Ninh Bình","57 Hòa Bình, Lâm Quang, Giao Ninh, Ninh Bình","Đình Vuông, Giao Ninh, Ninh Bình","Nhà thờ Giáo xứ Đền Thánh Thức Hóa, Giao Ninh, Ninh Bình","Bảo tàng Đồng Quê, Bỉnh Di, Giao Ninh, Ninh Bình"];
+const MAP_QUERIES=["Bãi biển Giao Ninh, Ninh Bình","20.184324,106.362018","Đình Vuông, Giao Ninh, Ninh Bình","Nhà thờ Giáo xứ Đền Thánh Thức Hóa, Giao Ninh, Ninh Bình","Bảo tàng Đồng Quê, Bỉnh Di, Giao Ninh, Ninh Bình"];
 function mapEmbed(q,z){return "https://maps.google.com/maps?q="+encodeURIComponent(q)+"&z="+(z||15)+"&hl=vi&output=embed"}
 function showOnMap(id){
  const frame=document.getElementById("myMap");
