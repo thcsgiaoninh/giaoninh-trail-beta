@@ -131,11 +131,8 @@ p{margin:0 0 12px}
 .stats b{font:800 34px/1 var(--display);margin-right:8px;color:var(--gold)}
 
 /* Lời mở đầu */
-.intro{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
-.intro-pics{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:170px 170px;gap:12px}
-.intro-pics a{background-size:cover;background-position:center;border-radius:12px}
-.intro-pics a:first-child{grid-row:1/3}
-.intro h2{margin-bottom:14px}.intro p{max-width:58ch}
+.intro{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center}
+.intro h2{margin-bottom:14px}.intro h2 span{color:var(--forest2)}.intro .kicker{color:var(--forest)}.intro .station-video{margin:0}.intro .btn{margin-top:8px}.intro p{max-width:58ch}
 
 /* Video */
 .yt-frame{position:relative;width:100%;aspect-ratio:16/9;background:#062330}
@@ -189,16 +186,18 @@ p{margin:0 0 12px}
 .station-cover img{width:100%;height:auto;border-radius:16px;background:var(--ocean)}
 .station-title{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin:24px 0}
 .station-title h2{font-size:clamp(27px,3.4vw,40px)}.station-title p{margin:8px 0 0;color:var(--muted)}
-.work{display:grid;grid-template-columns:1.7fr 1fr;grid-template-areas:"v m" "c c";gap:30px 26px;align-items:start}
-.part-video{grid-area:v}.missions{grid-area:c}.work .message{grid-area:m;margin:48px 0 0}.work .station-photo{grid-area:p;max-width:720px;margin:0}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 26px;align-items:stretch}
+.work>section{display:flex;flex-direction:column}.work>section>:last-child{flex:1;margin-bottom:0}.wide{grid-column:1/-1}
+.shut{display:flex;align-items:center;justify-content:center;gap:12px;min-height:110px;padding:20px;border:2px dashed #8B9794;border-radius:14px;background:#F1EEE4;color:var(--muted);font-weight:600}
+.shut i{font-size:22px}
 .part span{display:inline-grid;place-items:center;width:38px;height:38px;margin-right:11px;border-radius:50%;background:var(--coral);color:#fff;font-size:22px}
 .quiz-pair{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;align-items:start}.quiz-pair .notice{grid-column:1/-1}
 .work h3.part{font-size:26px;margin-bottom:14px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 18px;padding:0;list-style:none;position:relative}
-.steps li{text-align:center;font-size:14px;line-height:1.3;position:relative}
-.steps li:before{content:"";position:absolute;top:18px;left:-50%;width:100%;border-top:3px dashed var(--bronze)}.steps li:first-child:before{display:none}
-.steps span{position:relative;z-index:1;display:grid;place-items:center;width:38px;height:38px;margin:0 auto 6px;border-radius:50%;background:#fff;border:3px solid var(--bronze);font-weight:700}
-.steps li.ok span{background:var(--forest);border-color:var(--forest);color:#fff}.steps li.on span{background:var(--coral);border-color:var(--coral);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);margin:0 0 30px}
+.steps a{text-align:center;font-size:14.5px;font-weight:600;line-height:1.3;position:relative;padding:4px 0}.steps a:hover{text-decoration:underline}
+.steps a:before{content:"";position:absolute;top:24px;left:-50%;width:100%;border-top:3px dashed var(--bronze)}.steps a:first-child:before{display:none}
+.steps span{position:relative;z-index:1;display:grid;place-items:center;width:42px;height:42px;margin:0 auto 6px;border-radius:50%;background:#fff;border:3px solid var(--bronze);font-weight:700}
+.steps .ok span{background:var(--forest);border-color:var(--forest);color:#fff}.steps .on span{background:var(--coral);border-color:var(--coral);color:#fff}
 .quiz,.access-box{background:#fff;border:2px solid var(--ocean);border-radius:14px;padding:0 0 20px;margin-bottom:18px;overflow:hidden}
 .quiz h4,.access-box h4{background:var(--ocean);color:#fff;padding:12px 18px;font-size:19px;display:flex;justify-content:space-between;gap:10px;margin-bottom:15px}
 .quiz h4 small,.access-box h4 small{font:500 14px/1.5 "Be Vietnam Pro",sans-serif;color:#DCE9E8}
@@ -223,9 +222,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ocean);outline:3px so
 .station-video,.station-photo{border-radius:14px;overflow:hidden;background:var(--ocean);color:#fff;margin-bottom:16px}
 .station-video p,.station-photo figcaption{padding:10px 16px;margin:0;font-size:14.5px}.station-photo{margin-inline:0}.station-photo img{width:100%}
 .finish{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;background:var(--forest) var(--topo);color:#fff;border-radius:16px;padding:24px;margin-bottom:26px}
-.finish h3{color:#fff;font-size:27px;margin-bottom:8px}
-.mode-explore .missions .steps,.mode-explore .missions .quiz,.mode-explore .missions .part{display:none}
-.only-explore{display:none}.mode-explore .only-explore{display:block}
+.finish.wait{background:var(--ocean) var(--topo)}.finish h3{color:#fff;font-size:27px;margin-bottom:8px}
 /* Huy hiệu / dấu */
 .medal{--c:var(--forest);position:relative;width:118px;height:118px;margin:auto;border-radius:50%;display:grid;place-items:center;background:var(--paper2);color:var(--c);border:5px solid var(--bronze);box-shadow:inset 0 0 0 4px var(--paper2),inset 0 0 0 6px var(--c)}
 .medal svg{width:54px;height:54px}.medal i{font-size:42px}
@@ -308,7 +305,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ocean);outline:3px so
  .stop:nth-of-type(even){flex-direction:row-reverse}
  .stop .plate{margin:0 0 0 -8px;max-width:calc(100% - 118px)}.stop:nth-of-type(even) .plate{margin:0 -8px 0 0}
  .stop .disc{flex:none}
- .duo,.intro,.story,.cert{grid-template-columns:1fr}.work{grid-template-columns:minmax(0,1fr);grid-template-areas:"v" "c" "m"}.work .message{margin-top:0}
+ .duo,.intro,.story,.cert{grid-template-columns:1fr}
  .badges{grid-template-columns:repeat(3,1fr)}
  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
  .clip-steps{display:grid;grid-template-columns:1fr 1fr}
@@ -331,9 +328,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--ocean);outline:3px so
  .goods b{font-size:16px;padding:36px 12px 11px}
  .gallery{grid-template-columns:1fr 1fr;gap:10px}.gallery-item{height:160px}.gallery-item span{font-size:14px}
  .clip-steps{grid-template-columns:1fr}
- .intro-pics{grid-template-rows:130px 130px}
- .station-title,.finish{grid-template-columns:1fr}.finish{text-align:center}
- .input-row{grid-template-columns:1fr}.steps li{font-size:13px}
+  .station-title,.finish{grid-template-columns:1fr}.finish{text-align:center}.finish .map-actions{justify-content:center}
+ .input-row{grid-template-columns:1fr}.steps a{font-size:13px}.steps span{width:36px;height:36px}.steps a:before{top:21px}.work{grid-template-columns:minmax(0,1fr)}
  .passport{border-width:8px}.pp-page{padding:20px 16px}.pp-page:first-child{border-radius:12px 12px 0 0;box-shadow:none;border-bottom:2px dashed var(--edge)}.pp-page:last-child{border-radius:0 0 12px 12px;box-shadow:none}
  .stamp .seal{width:88px;height:88px}.stamp .seal svg{width:35px;height:35px}.seal-ok{font-size:11px;bottom:9px}.stamp.done .seal svg{margin-top:-12px}
  .badges{grid-template-columns:1fr 1fr}.medal{width:104px;height:104px}
@@ -375,11 +371,18 @@ input:focus,textarea:focus,select:focus{border-color:var(--ocean);outline:3px so
    <p class="hero-sub">Hành trình khám phá quê hương</p>
    <p class="hero-call">Đừng chỉ xem. Hãy chinh phục!</p>
    <p class="hero-num">5 trạm trải nghiệm – 10 thử thách – 1 hành trình đáng nhớ</p>
-   <div class="hero-btns"><a class="btn btn-primary" id="startBtn" href="#station-1"><i class="fa-solid fa-compass"></i><span>Bắt đầu hành trình</span></a><a class="btn btn-ghost" href="#passport"><i class="fa-solid fa-passport"></i>Mở hộ chiếu của tôi</a></div>
+   <div class="hero-btns"><a class="btn btn-ghost" href="#home" data-go="intro"><i class="fa-solid fa-circle-play"></i>Giới thiệu</a><a class="btn btn-primary" id="startBtn" data-start href="#station-1"><i class="fa-solid fa-compass"></i><span>Bắt đầu hành trình</span></a></div>
   </div></div>
   <svg class="hero-edge" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#F6EBD1" d="M0 46V24c80-20 150 14 240 2s150-22 250-6 160 20 260 4 150-16 230-2 150 12 220-6v30z"/></svg>
  </div>
- <div class="band band-paper" style="padding-top:26px"><div class="container">
+ <div class="band band-paper" id="intro" style="padding-top:30px"><div class="container intro">
+  <div><div class="kicker">Hành trình du lịch học đường</div><h2>Giao Ninh – <span>Nơi biển gọi bình yên</span></h2>
+   <p><b>Chạm vào ký ức biển và làng quê.</b> Cùng khám phá vẻ đẹp quê hương qua 5 trạm trải nghiệm: từ nhịp sống biển cả, nghề làm nước mắm đến những di tích văn hóa và không gian làng quê đồng bằng Bắc Bộ.</p>
+   <p>Điểm đến xanh, an toàn, chất lượng và thân thiện.</p>
+   <a class="btn btn-primary" data-start href="#station-1"><i class="fa-solid fa-compass"></i><span>Bắt đầu hành trình</span></a></div>
+  <div class="station-video"><div id="introPlayer"></div><p>Video mở đầu – Giao Ninh Living Trail</p></div>
+ </div></div>
+ <div class="band"><div class="container">
   <h2>Bản đồ khám phá 5 trạm</h2>
   <p class="lead">Chạm vào một trạm để nhận thử thách. Hoàn thành mỗi trạm, bạn nhận một huy hiệu trong hộ chiếu số.</p>
   <div class="quest" data-quest></div>
@@ -398,13 +401,6 @@ input:focus,textarea:focus,select:focus{border-color:var(--ocean);outline:3px so
    </div>
    <div class="stats" id="trailStats" aria-live="polite"><span><b id="statJoin">–</b>lượt khách tham gia</span><span><b id="statDone">–</b>lượt hoàn thành 5/5 trạm</span></div>
   </div>
- </div></div>
- <div class="band"><div class="container intro">
-  <div class="intro-pics"><a href="#station-4" class="qimg" data-img="4" aria-label="Trạm 4: Nhà thờ Thức Hóa"></a><a href="#station-1" class="qimg" data-img="1" aria-label="Trạm 1: Bãi biển Giao Ninh"></a><a href="#station-3" class="qimg" data-img="3" aria-label="Trạm 3: Đình Vuông"></a></div>
-  <div><h2>Giao Ninh – Nơi biển gọi bình yên</h2>
-   <p><b>Chạm vào ký ức biển và làng quê.</b> Cùng khám phá vẻ đẹp quê hương qua 5 trạm trải nghiệm: từ nhịp sống biển cả, nghề làm nước mắm đến những di tích văn hóa và không gian làng quê đồng bằng Bắc Bộ.</p>
-   <p>Điểm đến xanh, an toàn, chất lượng và thân thiện.</p>
-   <a class="btn btn-outline" href="#stations">Xem 5 điểm đến</a></div>
  </div></div>
  <div class="band band-paper"><div class="container">
   <h2>Nghe câu chuyện địa phương</h2><p class="lead">Bảy đoạn phim ngắn giúp bạn tìm manh mối cho các thử thách.</p>
@@ -445,7 +441,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ocean);outline:3px so
 </section>
 <section class="view" id="stations">
  <div class="container">
-  <div class="section-head"><div><div class="kicker">Năm điểm dừng – năm câu chuyện</div><h2>5 Trạm trải nghiệm</h2><p>Chọn một trạm, xem video, mở khóa bằng mã QR tại trạm và hoàn thành hai thử thách để nhận huy hiệu.</p></div></div>
+  <div class="section-head"><div><div class="kicker">Năm điểm dừng – năm câu chuyện</div><h2>5 Trạm trải nghiệm</h2><p>Chọn một trạm, mở khóa bằng mã QR tại nơi, xem tư liệu, video và hoàn thành hai thử thách để nhận huy hiệu.</p></div></div>
   <div class="quest" data-quest></div>
   <div class="grid grid-3" id="stationCards"></div>
  </div>
@@ -815,8 +811,8 @@ function totals(){
 /* Bước kế tiếp của một trạm */
 function nextStep(id){
  if(stamped(id))return null;
- if(QR_FIRST&&!visited(id))return {t:"Xem video, rồi quét QR để mở khóa thử thách",go:"video-"+id};
- if(!ans(id,0)&&!ans(id,1))return {t:"Xem video, rồi làm thử thách Trạm "+id,go:"video-"+id};
+ if(QR_FIRST&&!visited(id))return {t:"Đến trạm, quét QR để mở khóa",go:"access-"+id};
+ if(!ans(id,0)&&!ans(id,1))return {t:"Đọc tư liệu, xem video rồi làm thử thách",go:"story-"+id};
  for(const q of [0,1])if(!ans(id,q))return {t:"Làm thử thách "+(q+1)+" của Trạm "+id,go:"quiz-"+id+"-"+q};
  return {t:"Đến Trạm "+id+", quét QR để nhận dấu",go:"access-"+id};
 }
@@ -827,7 +823,7 @@ function questHTML(id){
  else where=!n?"Đã về đích, đủ 5/5 trạm":any?"Đang ở chặng Trạm "+n:"Vạch xuất phát";
  if(cur&&!stamped(cur)){
   const s=nextStep(cur);href="#station-"+cur;go=s.go;
-  if(id&&document.body.classList.contains("mode-explore")){todo="Xem video và đọc câu chuyện của trạm";go="video-"+id;gain="Câu chuyện "+PIN_NAMES[id-1]}else{todo=s.t;gain="Huy hiệu "+BADGES[cur-1]}
+  if(id&&document.body.classList.contains("mode-explore")){todo="Đọc tư liệu và xem video của trạm";go="story-"+id;gain="Câu chuyện "+PIN_NAMES[id-1]}else{todo=s.t;gain="Huy hiệu "+BADGES[cur-1]}
  }else if(n){todo="Đi tiếp tới Trạm "+n;href="#station-"+n;gain="Huy hiệu "+BADGES[n-1]}
  else{todo="Tải chứng nhận và bưu thiếp";href="#passport";gain="Huy hiệu "+FINAL_BADGE}
  return `<div><i class="fa-solid fa-location-dot"></i><span><small>Bạn đang ở</small><b>${where}</b></span></div><a class="now" href="${href}" ${go?`data-go="${go}"`:""}><i class="fa-solid fa-person-hiking"></i><span><small>Việc cần làm tiếp</small><b>${todo}</b></span></a><div><i class="fa-solid fa-medal"></i><span><small>Bạn sẽ nhận</small><b>${gain}</b></span></div>`;
@@ -866,16 +862,15 @@ function renderProgress(){
  $$("[data-quest]").forEach(e=>e.innerHTML=questHTML(0));
  $$("[data-trail]").forEach(e=>e.innerHTML=trailHTML());
  $$("[data-state]").forEach(e=>e.innerHTML=tasksOf(+e.dataset.state)+"/2 thử thách · "+stHTML(+e.dataset.state));
- const b=document.getElementById("startBtn");
- b.href=n?"#station-"+n:"#passport";
- b.querySelector("span").textContent=!n?"Nhận chứng nhận":(t.tasks||t.visits)?"Tiếp tục hành trình":"Bắt đầu hành trình";
+ $$("[data-start]").forEach(b=>{b.href=n?"#station-"+n:"#passport";
+ b.querySelector("span").textContent=!n?"Nhận chứng nhận":(t.tasks||t.visits)?"Tiếp tục hành trình":"Bắt đầu hành trình"});
  document.getElementById("ppCode").textContent=meta.code;
  document.getElementById("ppStart").textContent=meta.start?vnDate(meta.start):(t.tasks||t.visits)?"Chưa ghi nhận":"Chưa bắt đầu";
  document.getElementById("badgeGrid").innerHTML=[...BADGES,FINAL_BADGE].map((b,i)=>{const on=i<5?stamped(i+1):state.stamps.length===5;return `<div>${medal(i,on)}<b>${b}</b><small>${on?"Đã nhận":i<5?"Hoàn thành Trạm "+(i+1):"Hoàn thành cả 5 trạm"}</small></div>`}).join("");
  drawCert();
 }
 function markStart(){if(!meta.start&&!state.stamps.length&&!state.unlocked.length){meta.start=Date.now();saveMeta()}}
-document.getElementById("startBtn").addEventListener("click",()=>{markStart();renderProgress()});
+$$("[data-start]").forEach(b=>b.addEventListener("click",()=>{markStart();renderProgress()}));
 
 function renderPassport(){
  document.getElementById("stampGrid").innerHTML=STATIONS.map(s=>{
@@ -887,26 +882,29 @@ function renderPassport(){
 }
 function stationHTML(s){
  const id=s.id,done=stamped(id),v=visited(id),a=[ans(id,0),ans(id,1)],locked=QR_FIRST&&!v;
- const flow=QR_FIRST?[["Mã QR",v],["Thử thách 1",a[0]],["Thử thách 2",a[1]],["Huy hiệu",done]]:[["Thử thách 1",a[0]],["Thử thách 2",a[1]],["Mã QR tại trạm",v],["Huy hiệu",done]];
- const on=flow.findIndex(f=>!f[1]);
- const access=`<div class="access-box ${v?"ok":""}" id="access-${id}"><h4>${QR_FIRST?"Mở khóa thử thách":"Xác nhận đã đến nơi"}<small>${v?(QR_FIRST?"✓ Đã mở khóa":"✓ Đã xác nhận"):"Tại địa điểm"}</small></h4>
+ const explore=document.body.classList.contains("mode-explore"),shut=locked&&!explore;
+ const flow=[["dir","Chỉ đường",v],["access","Mở khóa",v],["story","Tư liệu",a[0]&&a[1]],["video","Video",a[0]&&a[1]],["missions","Thử thách",a[0]&&a[1]],["pp","Hộ chiếu",done]];
+ const on=done?-1:!v?1:a[0]&&a[1]?5:tasksOf(id)?4:2;
+ const lock=t=>`<div class="shut"><i class="fa-solid fa-lock"></i>${t} sẽ mở sau khi bạn mở khóa trạm.</div>`;
+ const head=(n,t)=>`<h3 class="part"><span>${n}</span>${t}</h3>`;
+ const access=`<div class="access-box ${v?"ok":""}" id="access-${id}"><h4>${QR_FIRST?"Mật mã Trạm "+id:"Xác nhận đã đến nơi"}<small>${v?(QR_FIRST?"✓ Đã mở khóa":"✓ Đã xác nhận"):"Tại địa điểm"}</small></h4>
    ${v?`<p style="margin-bottom:0">${QR_FIRST?"Bạn đã mở khóa":"Bạn đã xác nhận có mặt tại"} Trạm ${id}.${done?"":" Hoàn thành hai thử thách để nhận dấu."}</p>`:`<label for="code-${id}">Nhập mật mã in trên biển QR của Trạm ${id}, hoặc bấm Quét QR.</label>
    <div class="input-row"><input id="code-${id}" type="text" autocomplete="off" placeholder="Mật mã tại trạm" aria-label="Mật mã trạm ${id}"><button type="button" class="btn btn-dark" onclick="unlockStation(${id})">${QR_FIRST?"Mở khóa trạm":"Xác nhận"}</button><button type="button" class="btn btn-scan" onclick="openQrScanner(${id})" aria-label="Quét mã QR bằng camera cho Trạm ${id}"><i class="fa-solid fa-qrcode"></i>Quét QR</button></div>`}
    <div class="feedback" id="code-feedback-${id}" aria-live="polite"></div></div>`;
- const quizzes=locked?[1,2].map(n=>`<div class="quiz locked"><h4>Thử thách ${n}<small>Câu ${(id-1)*2+n}/10</small></h4><p><i class="fa-solid fa-lock"></i>Đang khóa. Nhập mật mã hoặc quét QR tại trạm để mở.</p></div>`).join(""):s.questions.map((q,qi)=>quizMarkup(s,qi,q)).join("");
+ const quizzes=s.questions.map((q,qi)=>quizMarkup(s,qi,q)).join("");
  return `<article class="station-detail" id="station-${id}">
   <div class="crumbs"><a class="btn-line" href="#map">← Bản đồ hành trình</a><nav aria-label="Chuyển trạm">${STATIONS.map(x=>`<a href="#station-${x.id}" class="${x.id===id?"on":stamped(x.id)?"ok":""}" aria-label="Trạm ${x.id}" ${x.id===id?'aria-current="page"':""}>${stamped(x.id)&&x.id!==id?"✓":x.id}</a>`).join("")}</nav></div>
   <picture class="station-cover"><source media="(max-width:700px)" srcset="covers/tram-${id}-mobile.jpg"><img src="covers/tram-${id}-desktop.jpg" alt="Ảnh bìa Trạm ${id}: ${esc(s.name)}" width="1920" height="700" loading="lazy" onerror="this.closest('picture').remove()"></picture>
   <div class="station-title"><div><div class="station-number">Trạm 0${id} · ${THEMES[id-1]}: ${TOPICS[id-1]}</div><h2>${esc(s.name)}</h2><p>${esc(s.place)} · ${esc(s.short)} · 2 thử thách · ${stHTML(id)}</p></div></div>
   <div class="quest">${questHTML(id)}</div>
-  ${done?`<div class="finish">${medal(id-1,true)}<div><h3>Huy hiệu “${BADGES[id-1]}” đã vào hộ chiếu</h3><p>${esc(s.done)}</p><div class="map-actions">${id<5?`<a class="btn btn-primary btn-small" href="#station-${id+1}">Đến Trạm ${id+1}</a><a class="btn btn-ghost btn-small" target="_blank" rel="noopener noreferrer" href="${STATIONS[id].directionsUrl}">Chỉ đường sang Trạm ${id+1}</a>`:`<a class="btn btn-primary btn-small" href="#ocop">Nhận ưu đãi OCOP</a>${state.stamps.length===5?'<a class="btn btn-ghost btn-small" href="#postcard">Bưu thiếp số</a>':""}`}<a class="btn btn-ghost btn-small" href="#passport">Mở hộ chiếu</a></div></div></div>`:""}
+  <nav class="steps" aria-label="Các bước tại trạm">${flow.map((f,i)=>`<a href="#station-${id}" data-go="${f[0]}-${id}" class="${f[2]?"ok":i===on?"on":""}"><span>${f[2]?"✓":i+1}</span>${f[1]}</a>`).join("")}</nav>
   <div class="work">
-   <section class="part-video" id="video-${id}"><h3 class="part"><span>1</span>Video</h3><div class="station-video">${playerHTML(CONFIG.videos[s.video])}<p>Video Trạm ${id}: ${esc(s.name)}</p></div></section>
-   <section class="missions" id="missions-${id}"><h3 class="part"><span>2</span>Thử thách</h3>
-    <ol class="steps">${flow.map((f,i)=>`<li class="${f[1]?"ok":i===on?"on":""}"><span>${f[1]?"✓":i+1}</span>${f[0]}</li>`).join("")}</ol>
-    ${QR_FIRST?access:""}<div class="quiz-pair">${quizzes}</div>${QR_FIRST?"":access}
-    <div class="notice only-explore">Bạn đang ở chế độ Khám phá nên phần câu đố được ẩn. <button type="button" class="btn-line" onclick="setMode('hunter')">Chuyển sang Nhà thám hiểm để làm thử thách</button></div></section>
-   <div class="message"><b>${esc(s.messageTitle)}</b>${esc(s.message)}<div class="map-actions"><a class="btn btn-outline btn-small" target="_blank" rel="noopener noreferrer" href="${s.directionsUrl}"><i class="fa-solid fa-diamond-turn-right"></i>Chỉ đường đến trạm</a></div></div>
+   <section id="dir-${id}">${head(1,"Chỉ đường")}<div class="card"><p><i class="fa-solid fa-location-dot"></i> <b>${esc(s.place)}</b></p><p class="small-muted">Mở Google Maps để được dẫn đường tới Trạm ${id}.</p><a class="btn btn-dark" target="_blank" rel="noopener noreferrer" href="${s.directionsUrl}"><i class="fa-solid fa-diamond-turn-right"></i>Chỉ đường đến trạm</a></div></section>
+   <section>${head(2,"Mở khóa")}${access}</section>
+   <section id="story-${id}">${head(3,"Tư liệu và manh mối")}${shut?lock("Tư liệu và manh mối"):`<div class="message"><b>${esc(s.messageTitle)}</b>${esc(s.message)}</div>`}</section>
+   <section id="video-${id}">${head(4,"Video")}${shut?lock("Video"):`<div class="station-video">${playerHTML(CONFIG.videos[s.video])}<p>Video Trạm ${id}: ${esc(s.name)}</p></div>`}</section>
+   <section class="wide" id="missions-${id}">${head(5,"Thử thách")}${explore?`<div class="notice">Bạn đang ở chế độ Khám phá nên phần câu đố được ẩn. <button type="button" class="btn-line" onclick="setMode('hunter')">Chuyển sang Nhà thám hiểm để làm thử thách</button></div>`:shut?lock("Hai thử thách"):`<div class="quiz-pair">${quizzes}</div>`}</section>
+   <section class="wide" id="pp-${id}">${head(6,"Hộ chiếu trạm")}<div class="finish ${done?"":"wait"}">${medal(id-1,done)}<div><h3>${done?`Huy hiệu “${BADGES[id-1]}” đã vào hộ chiếu`:`Dấu Trạm ${id} đang chờ bạn`}</h3><p>${done?esc(s.done):`Mở khóa trạm và trả lời đúng hai thử thách để nhận dấu cùng huy hiệu “${BADGES[id-1]}”.`}</p><div class="map-actions"><a class="btn btn-primary btn-small" href="#passport"><i class="fa-solid fa-passport"></i>Mở hộ chiếu</a>${!done?"":id<5?`<a class="btn btn-ghost btn-small" href="#station-${id+1}">Đến Trạm ${id+1}</a><a class="btn btn-ghost btn-small" target="_blank" rel="noopener noreferrer" href="${STATIONS[id].directionsUrl}">Chỉ đường sang Trạm ${id+1}</a>`:`<a class="btn btn-ghost btn-small" href="#ocop">Nhận ưu đãi OCOP</a>${state.stamps.length===5?'<a class="btn btn-ghost btn-small" href="#postcard">Bưu thiếp số</a>':""}`}</div></div></div></section>
   </div></article>`;
 }
 function setMode(m){
@@ -1119,7 +1117,7 @@ document.getElementById("closeLightbox").addEventListener("click",()=>document.g
 document.getElementById("lightbox").addEventListener("click",e=>{if(e.target.id==="lightbox")e.currentTarget.classList.remove("show")});
 document.getElementById("heroArt").style.backgroundImage="url("+CONFIG.images[0].src+")";
 document.querySelectorAll(".qimg[data-img]").forEach(d=>d.style.backgroundImage="url("+CONFIG.images[Number(d.dataset.img)].src+")");
-renderFeature(0);route();window.addEventListener("hashchange",route);renderGallery();renderVideos();document.getElementById("ppName").value=state.nickname||"";setMode(meta.mode==="explore"?"explore":"hunter");updateReward();setupPostcard();setupSurvey();setupMap();setupExtras();
+renderFeature(0);route();window.addEventListener("hashchange",route);document.getElementById("introPlayer").innerHTML=playerHTML(CONFIG.videos[0]);renderGallery();renderVideos();document.getElementById("ppName").value=state.nickname||"";setMode(meta.mode==="explore"?"explore":"hunter");updateReward();setupPostcard();setupSurvey();setupMap();setupExtras();
 // Quét QR tại trạm: ?tram=N&ma=MATMA -> tự điền và mở khóa trạm
 (function(){
  try{
