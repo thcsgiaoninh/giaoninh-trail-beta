@@ -46,6 +46,7 @@ p{margin:0 0 12px}
 .btn-scan{background:var(--forest)}.btn-scan:hover{background:var(--forest2)}
 .btn-outline{background:#fff;color:var(--ocean);border-color:var(--ocean)}.btn-outline:hover{background:var(--paper)}
 .btn-ghost{background:transparent;color:#fff;border-color:#ffffff90}.btn-ghost:hover{background:#ffffff1c}
+.btn-gift{background:var(--gold);color:var(--ocean)}.btn-gift:hover{background:#F7D083}
 .btn-line{background:none;border:0;padding:8px 2px;min-height:44px;color:var(--ocean);font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 
 /* Thanh trên */
@@ -131,7 +132,16 @@ p{margin:0 0 12px}
 .stats b{font:800 34px/1 var(--display);margin-right:8px;color:var(--gold)}
 
 /* Lời mở đầu */
-.intro{display:grid;grid-template-columns:1fr 1.15fr;grid-template-areas:"h v" "b v";grid-template-rows:auto 1fr;gap:0 36px}.i-head{grid-area:h;align-self:end}.i-body{grid-area:b}.intro .station-video{grid-area:v}
+.intro{display:grid;grid-template-columns:1fr 1.15fr;grid-template-areas:"h v" "b v";grid-template-rows:auto 1fr;gap:0 36px}.i-head{grid-area:h;align-self:end}.i-body{grid-area:b}.intro .station-video{grid-area:v;align-self:center}
+.i-rows{border:2px solid var(--ocean);border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow);margin:4px 0 18px}
+.i-rows>div{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:center;padding:13px 18px}
+.i-rows>div+div{border-top:1px dashed var(--edge)}
+.i-rows i{font-size:22px;text-align:center;color:var(--sea)}.i-rows p{margin:0;max-width:none;line-height:1.5}
+.i-rows .r1{background:var(--ocean)}.r1 h3{color:#fff;font-size:22px}.i-rows .r1 i{color:var(--gold)}
+.i-rows .r2{align-items:start}.r2 i{margin-top:3px}
+.r3 p{font-weight:700;color:var(--ocean);font-size:15px}.r3 span{white-space:nowrap}.r3 em{font-style:normal;color:var(--coral)}
+.i-rows .r4{background:var(--gold);border-block:2px solid var(--bronze);padding-block:16px}.r4 p{font-size:18px;font-weight:800;color:var(--ocean)}.i-rows .r4 i{font-size:28px;color:var(--coral2)}
+.i-rows .r5{border-top:0}.r5 p{font-weight:600;color:var(--forest)}.i-rows .r5 i{color:var(--forest2)}
 .intro h2{margin-bottom:14px}.intro h2 span{display:block;color:var(--forest2)}.intro .kicker{color:var(--forest)}.intro .station-video{margin:0}.intro .btn{margin-top:8px}.intro p{max-width:58ch}
 
 /* Video */
@@ -290,6 +300,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--ocean);outline:3px so
 .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px}.foot-brand{display:flex;gap:14px;align-items:center}
 .site-footer h3,.site-footer h4{color:#fff}.site-footer h4{color:var(--gold);font-size:19px;margin-bottom:8px}.site-footer p{margin:0 0 6px;font-size:15px}
 .site-footer a{display:block;padding:6px 0;font-size:15px}.site-footer a:hover{color:var(--gold)}
+.foot-stats{display:grid;grid-template-columns:auto 1fr 1fr;gap:14px 28px;align-items:center;margin-top:26px;padding:16px 20px;border:2px solid var(--bronze);border-radius:12px;background:#ffffff12}
+.foot-stats h4{margin:0}.foot-stats div{display:flex;gap:13px;align-items:center}.foot-stats i{font-size:22px;color:var(--gold)}.foot-stats span{font-size:14.5px;line-height:1.3}.foot-stats b{display:block;font:800 28px/1.1 var(--display);color:#fff}
 .foot-copy{border-top:1px solid #ffffff2a;margin-top:24px;padding-top:16px;font-size:14px}
 
 @media(max-width:1180px){
@@ -344,6 +356,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--ocean);outline:3px so
  .tabbar{padding-bottom:var(--safe)}.tabbar a{min-height:56px}
  .site-footer{padding-bottom:calc(82px + var(--safe))}
  .brand span:last-child{max-width:92px}
+ .foot-stats{grid-template-columns:1fr 1fr;align-items:start;gap:12px;padding:14px}.foot-stats h4{grid-column:1/-1}.foot-stats div{gap:10px;align-items:flex-start}
+ .i-rows>div{grid-template-columns:28px 1fr;gap:12px;padding:12px 14px}.i-rows i{font-size:19px}.r1 h3{font-size:20px}.r4 p{font-size:17px}.i-rows .r4 i{font-size:24px}
  .hero-photo{height:clamp(150px,27vh,210px)}
  .hero .container{padding-block:2px 50px}
  .hero h1{font-size:clamp(36px,11vw,44px)}.hero-sub{margin:7px 0 9px;font-size:16px}
@@ -405,8 +419,13 @@ input:focus,textarea:focus,select:focus{border-color:var(--ocean);outline:3px so
  <div class="band band-paper" id="intro" style="padding-top:30px"><div class="container intro">
   <div class="i-head"><div class="kicker">Hành trình du lịch học đường</div><h2>Giao Ninh – <span>Nơi biển gọi bình yên</span></h2></div>
   <div class="i-body">
-   <p><b>Chạm vào ký ức biển và làng quê.</b> Cùng khám phá vẻ đẹp quê hương qua 5 trạm trải nghiệm: từ nhịp sống biển cả, nghề làm nước mắm đến những di tích văn hóa và không gian làng quê đồng bằng Bắc Bộ.</p>
-   <p>Điểm đến xanh, an toàn, chất lượng và thân thiện.</p>
+   <div class="i-rows">
+    <div class="r1"><i class="fa-solid fa-water" aria-hidden="true"></i><h3>Chạm vào ký ức biển và làng quê</h3></div>
+    <div class="r2"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i><p>Bạn đến Giao Ninh mà chưa biết đi đâu, xem gì? Hãy để trang web này làm hướng dẫn viên của bạn qua 5 trạm: từ nhịp sống biển cả, nghề làm nước mắm đến di tích văn hóa và không gian làng quê Bắc Bộ.</p></div>
+    <div class="r3"><i class="fa-solid fa-qrcode" aria-hidden="true"></i><p><span>Đến trạm</span> <span><em>→</em> Quét mã QR</span> <span><em>→</em> Vượt 2 thử thách</span> <span><em>→</em> Nhận dấu Hộ chiếu số</span></p></div>
+    <div class="r4"><i class="fa-solid fa-gift" aria-hidden="true"></i><p>Đủ 5 dấu, bạn nhận chứng nhận, bưu thiếp số và ưu đãi khi mua đặc sản địa phương.</p></div>
+    <div class="r5"><i class="fa-solid fa-leaf" aria-hidden="true"></i><p>Điểm đến xanh, an toàn, chất lượng và thân thiện.</p></div>
+   </div>
    <a class="btn btn-primary" data-start href="#station-1"><i class="fa-solid fa-compass"></i><span>Bắt đầu hành trình</span></a></div>
   <div class="station-video"><div id="introPlayer"></div><p>Video mở đầu – Giao Ninh Living Trail</p></div>
  </div></div>
@@ -603,6 +622,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ocean);outline:3px so
   <div><h4>Khám phá</h4><a href="#map">Bản đồ hành trình</a><a href="#stations">5 trạm trải nghiệm</a><a href="#passport">Hộ chiếu số</a><a href="#videos">Thư viện video</a></div>
   <div><h4>Thông tin</h4><p>Dự án du lịch học đường</p><p>Trường THCS Giao Ninh · Ninh Bình</p><a href="#survey">Gửi cảm nhận</a><a href="#ocop">Ưu đãi & OCOP</a></div>
  </div>
+ <div class="container"><div class="foot-stats" id="footStats" aria-live="polite"><h4>Hành trình đã đón</h4><div><i class="fa-solid fa-user-group"></i><span><b data-stat="statJoin">–</b>lượt khách tham gia</span></div><div><i class="fa-solid fa-medal"></i><span><b data-stat="statDone">–</b>lượt hoàn thành 5/5 trạm</span></div></div></div>
  <div class="container foot-copy">© 2026 · Giao Ninh Living Trail · Trường THCS Giao Ninh</div>
 </footer>
 </div>
@@ -951,7 +971,7 @@ function award(id){
 function celebrate(id){
  const all=state.stamps.length===5,n=nextStation();
  document.getElementById("winBody").innerHTML=`${medal(all?5:id-1,true)}<h3>${all?FINAL_BADGE:"Hoàn thành Trạm "+id+"!"}</h3><p>${all?"Bạn đã chinh phục trọn vẹn 5 trạm. Hộ chiếu đủ 5/5 dấu.":"Bạn nhận huy hiệu “"+BADGES[id-1]+"” và dấu "+state.stamps.length+"/5 trong hộ chiếu."}</p>`+
- (all?'<a class="btn btn-primary" href="#passport">Nhận chứng nhận</a><a class="btn btn-outline" href="#postcard">Tạo bưu thiếp</a>':`<a class="btn btn-primary" href="#station-${n}">Đi tiếp tới Trạm ${n}</a><a class="btn btn-outline" href="#passport">Xem hộ chiếu</a>`);
+ (all?'<a class="btn btn-primary" href="#passport">Nhận chứng nhận</a><a class="btn btn-outline" href="#postcard">Tạo bưu thiếp</a><a class="btn btn-gift" href="#ocop"><i class="fa-solid fa-gift"></i>Nhận mã ưu đãi</a>':`<a class="btn btn-primary" href="#station-${n}">Đi tiếp tới Trạm ${n}</a><a class="btn btn-outline" href="#passport">Xem hộ chiếu</a>`);
  document.getElementById("toast").classList.remove("show");document.getElementById("winModal").classList.add("show");document.querySelector("#winBody .btn").focus({preventScroll:true});
 }
 document.getElementById("winModal").addEventListener("click",e=>{if(e.target.id==="winModal"||e.target.closest("a,.modal-close"))document.getElementById("winModal").classList.remove("show")});
@@ -1278,7 +1298,7 @@ bindDirectionLinks();
 const COUNTER_API="https://abacus.jasoncameron.dev",COUNTER_NS="giaoninh-trail-beta-thu",COUNTED_KEY="gnlt_counted_v1";
 function getCounted(){try{return JSON.parse(localStorage.getItem(COUNTED_KEY))||{}}catch(e){return {}}}
 function setCounted(o){try{localStorage.setItem(COUNTED_KEY,JSON.stringify(o))}catch(e){}}
-function showStat(id,v){const el=document.getElementById(id);if(el&&Number.isFinite(v))el.textContent=v.toLocaleString("vi-VN")}
+function showStat(id,v){if(Number.isFinite(v))document.querySelectorAll("#"+id+",[data-stat="+id+"]").forEach(el=>el.textContent=v.toLocaleString("vi-VN"))}
 async function counterCall(kind,key){
  const r=await fetch(`${COUNTER_API}/${kind}/${COUNTER_NS}/${key}`,{cache:"no-store"});
  if(r.status===404)return 0;
@@ -1297,7 +1317,7 @@ async function syncCounters(){
 }
 async function loadStats(){
  try{const [a,b]=await Promise.all([counterCall("get","thamgia"),counterCall("get","hoanthanh")]);showStat("statJoin",a);showStat("statDone",b)}
- catch(e){const t=document.getElementById("trailStats");if(t)t.hidden=true}
+ catch(e){["trailStats","footStats"].forEach(k=>{const t=document.getElementById(k);if(t)t.hidden=true})}
 }
 {const _save=saveState;saveState=function(){const r=_save.apply(this,arguments);syncCounters();return r}}
 syncCounters().then(loadStats);
